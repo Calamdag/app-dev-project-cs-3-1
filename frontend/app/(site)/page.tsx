@@ -152,7 +152,7 @@ export default function Homepage() {
                         value={filters.city}
                         onChange={(e) => setFilters({ ...filters, city: e.target.value })}
                         placeholder="e.g. Laguna"
-                        className="w-full px-3 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none text-sm"
+                        className="w-full px-3 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none text-sm text-slate-900 placeholder-text-slate-400"
                     />
                 </div>
                 <div className="flex-1 sm:w-auto">
@@ -160,7 +160,7 @@ export default function Homepage() {
                     <select
                         value={filters.property_type}
                         onChange={(e) => setFilters({ ...filters, property_type: e.target.value })}
-                        className="w-full px-3 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none text-sm bg-white"
+                        className="w-full px-3 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none text-sm text-slate-900 bg-white"
                     >
                         {PROPERTY_TYPES.map((t) => (
                             <option key={t.value} value={t.value}>{t.label}</option>
@@ -174,7 +174,7 @@ export default function Homepage() {
                         value={filters.max_price}
                         onChange={(e) => setFilters({ ...filters, max_price: e.target.value })}
                         placeholder="e.g. 8000"
-                        className="w-full px-3 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none text-sm"
+                        className="w-full px-3 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none text-sm text-slate-900 placeholder-text-slate-400"
                     />
                 </div>
                 <button
