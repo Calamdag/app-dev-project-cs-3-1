@@ -39,20 +39,20 @@ export default function DashboardPage() {
         else if (isLandlord) router.push("/landlord");
     }, [isAuthenticated, isLandlord, router]);
 
-    if (!isAuthenticated) return null;
-
     const [bookings, setBookings] = useState<Booking[]>([]);
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
-        if (!isStudent) return;
+        if (!isAuthenticated || !isStudent) return;
         let cancelled = false;
         api<{ data: Booking[] }>("/bookings")
             .then((d) => { if (!cancelled) setBookings(d.data); })
             .catch(() => { if (!cancelled) setBookings([]); })
             .finally(() => { if (!cancelled) setLoading(false); });
         return () => { cancelled = true; };
-    }, [isStudent]);
+    }, [isAuthenticated, isStudent]);
+
+    if (!isAuthenticated) return null;
 
     if (loading) {
         return (

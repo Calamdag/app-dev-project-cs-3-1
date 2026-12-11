@@ -33,20 +33,20 @@ export default function LandlordPage() {
         else if (!isLandlord && user?.role !== 'admin') router.push("/dashboard");
     }, [isAuthenticated, isLandlord, user?.role, router]);
 
-    if (!isAuthenticated) return null;
-
     const [listings, setListings] = useState<Listing[]>([]);
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
-        if (!isLandlord && user?.role !== 'admin') return;
+        if (!isAuthenticated || (!isLandlord && user?.role !== 'admin')) return;
         let cancelled = false;
         api<{ data: Listing[] }>("/listings/mine")
             .then((d) => { if (!cancelled) setListings(d.data); })
             .catch(() => { if (!cancelled) setListings([]); })
             .finally(() => { if (!cancelled) setLoading(false); });
         return () => { cancelled = true; };
-    }, [isLandlord, user?.role]);
+    }, [isAuthenticated, isLandlord, user?.role]);
+
+    if (!isAuthenticated) return null;
 
     if (loading) {
         return (
