@@ -132,7 +132,7 @@ const BookingForm = () => {
                         <div>
                             <label className="block text-sm font-medium text-slate-700 mb-2">Message to landlord</label>
                             <textarea
-                                className="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none text-sm"
+                                className="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none text-sm text-slate-900 placeholder-text-slate-400"
                                 rows={4}
                                 value={form.message}
                                 onChange={(e) => setForm({ ...form, message: e.target.value })}
@@ -143,7 +143,7 @@ const BookingForm = () => {
                         <div>
                             <label className="block text-sm font-medium text-slate-700 mb-2">Preferred move-in date</label>
                             <input
-                                className="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none text-sm"
+                                className="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none text-sm text-slate-900"
                                 type="date"
                                 value={form.move_in_date}
                                 onChange={(e) => setForm({ ...form, move_in_date: e.target.value })}
