@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { AuthProvider } from "@/context/AuthContext";
+import "@/app/globals.css";
 
 export const metadata: Metadata = {
     title: "StudentHive",

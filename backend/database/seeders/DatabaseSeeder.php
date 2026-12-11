@@ -30,7 +30,7 @@ class DatabaseSeeder extends Seeder
         // Landlord accounts
         $landlords = User::factory(3)->create(['role' => 'landlord']);
 
-        // Student accounts (created before listings so reviews can reference them)
+        // Student accounts
         $students = User::factory(5)->create(['role' => 'student']);
 
         // Listings owned by landlords
