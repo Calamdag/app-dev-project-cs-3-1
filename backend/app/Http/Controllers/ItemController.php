@@ -26,9 +26,15 @@ class ItemController extends Controller
         return response()->json($query->paginate(12));
     }
 
-    public function show(Item $item)
+    public function show(Request $request, Item $item)
     {
-        return response()->json($item->load(['user', 'images', 'claims.user']));
+        // Only show claims to the item owner or admin
+        $authUser = $request->user();
+        $claims = $authUser && ($authUser->id === $item->user_id || $authUser->isAdmin())
+            ? $item->claims()->with('user')->latest()->get()
+            : collect();
+
+        return response()->json($item->load(['user', 'images'])->setRelation('claims', $claims));
     }
 
     public function store(Request $request)
@@ -45,10 +51,13 @@ class ItemController extends Controller
             'images.*' => 'string',
         ]);
 
-        $item = $request->user()->items()->create($request->only([
-            'type', 'title', 'description', 'category', 'location',
-            'contact_email', 'contact_phone', 'status',
-        ]));
+        $item = $request->user()->items()->create(array_merge(
+            $request->only([
+                'type', 'title', 'description', 'category', 'location',
+                'contact_email', 'contact_phone',
+            ]),
+            ['status' => 'open']
+        ));
 
         if ($request->filled('images')) {
             foreach ($request->images as $imagePath) {

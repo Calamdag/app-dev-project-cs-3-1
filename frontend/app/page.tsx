@@ -33,8 +33,8 @@ export default function Homepage() {
         if (filterType) params.set('type', filterType);
         if (filterCategory) params.set('category', filterCategory);
 
-        api<Item[]>("/items?" + params.toString())
-            .then((data) => { if (!cancelled) setItems(data); })
+        api<{ data: Item[]; }>("/items?" + params.toString())
+            .then((data) => { if (!cancelled) setItems(data.data); })
             .catch((err) => { if (!cancelled) setError(err.message || "Failed to load items."); })
             .finally(() => { if (!cancelled) setLoading(false); });
         return () => { cancelled = true; };

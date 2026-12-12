@@ -36,9 +36,9 @@ export default function AdminPage() {
         let cancelled = false;
         Promise.all([
             api<Stats>("/admin/stats"),
-            api<Item[]>("/admin/items"),
+            api<{ data: Item[] }>("/admin/items"),
         ])
-            .then(([s, i]) => { if (!cancelled) { setStats(s); setItems(i); } })
+            .then(([s, i]) => { if (!cancelled) { setStats(s); setItems(i.data); } })
             .catch(() => { if (!cancelled) setLoading(false); })
             .finally(() => { if (!cancelled) setLoading(false); });
         return () => { cancelled = true; };

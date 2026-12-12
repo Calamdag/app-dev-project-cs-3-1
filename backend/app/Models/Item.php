@@ -8,14 +8,14 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
+#[Fillable([
+    'user_id', 'type', 'title', 'description', 'category',
+    'location', 'contact_email', 'contact_phone', 'status',
+])]
 class Item extends Model
 {
     use HasFactory;
 
-    #[Fillable([
-        'user_id', 'type', 'title', 'description', 'category',
-        'location', 'contact_email', 'contact_phone', 'status',
-    ])]
     protected $casts = [
         'status' => 'string',
     ];

@@ -18,6 +18,8 @@ return new class extends Migration
             $table->string('phone')->nullable();
             $table->string('student_id')->nullable();
             $table->rememberToken();
+            $table->string('api_token', 80)->unique()->nullable();
+            $table->index('api_token');
             $table->timestamps();
         });
 

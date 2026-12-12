@@ -48,8 +48,14 @@ export async function api<T = any>(path: string, init: RequestInit = {}): Promis
     throw new Error('Unauthorized')
   }
   if (!res.ok) {
-    const text = await res.text().catch(() => '')
-    throw new Error(text || `Request failed (${res.status})`)
+    let errorMessage = `Request failed (${res.status})`
+    try {
+      const errorData = await res.json()
+      errorMessage = errorData.message || errorData.errors?.join(', ') || errorMessage
+    } catch {
+      // Use fallback message
+    }
+    throw new Error(errorMessage)
   }
   if (res.status === 204) return null as unknown as T
   return res.json()

@@ -7,11 +7,11 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
+#[Fillable(['item_id', 'image_path'])]
 class ItemImage extends Model
 {
     use HasFactory;
 
-    #[Fillable(['item_id', 'image_path'])]
     protected $casts = [];
 
     public function item(): BelongsTo

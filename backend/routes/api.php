@@ -18,11 +18,12 @@ Route::middleware('auth:api')->group(function () {
 
 // Public items
 Route::get('/items', [ItemController::class, 'index']);
-Route::get('/items/{item}', [ItemController::class, 'show']);
+// Must come before /items/{item} to avoid "mine" being treated as an ID
+Route::get('/items/mine', [ItemController::class, 'mine'])->middleware('auth:api');
+Route::get('/items/{item}', [ItemController::class, 'show'])->whereNumber('item');
 
 // Protected items
 Route::middleware('auth:api')->group(function () {
-    Route::get('/items/mine', [ItemController::class, 'mine']);
     Route::post('/items', [ItemController::class, 'store']);
     Route::put('/items/{item}', [ItemController::class, 'update']);
     Route::delete('/items/{item}', [ItemController::class, 'destroy']);

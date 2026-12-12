@@ -14,7 +14,7 @@ return new class extends Migration
             $table->string('type'); // lost, found
             $table->string('title');
             $table->text('description');
-            $table->string('category'); // id_card, wallet, keys, phone, laptop, bag, other
+            $table->string('category'); // id_card, wallet, keys, phone, laptop, bag, book, other
             $table->string('location'); // where it was lost or found
             $table->string('contact_email');
             $table->string('contact_phone')->nullable();

@@ -26,8 +26,8 @@ export default function ClaimsPage() {
     useEffect(() => {
         if (!isAuthenticated) return;
         let cancelled = false;
-        api("/claims/mine")
-            .then((data) => { if (!cancelled) setClaims(data); })
+        api<{ data: Claim[] }>("/claims/mine")
+            .then((data) => { if (!cancelled) setClaims(data.data); })
             .catch(() => { if (!cancelled) setClaims([]); })
             .finally(() => { if (!cancelled) setLoading(false); });
         return () => { cancelled = true; };

@@ -21,6 +21,15 @@ class ClaimController extends Controller
             abort(403, 'You cannot claim your own item.');
         }
 
+        if ($item->status !== 'open') {
+            abort(403, 'This item is no longer available for claims.');
+        }
+
+        $existingClaim = $request->user()->claims()->where('item_id', $request->item_id)->first();
+        if ($existingClaim) {
+            abort(403, 'You have already submitted a claim for this item.');
+        }
+
         $claim = $request->user()->claims()->create([
             'item_id' => $request->item_id,
             'message' => $request->message,
@@ -55,6 +64,10 @@ class ClaimController extends Controller
             abort(403, 'You can only respond to claims for your own items.');
         }
 
+        if ($claim->status !== 'pending') {
+            abort(403, 'This claim has already been decided.');
+        }
+
         $request->validate([
             'status' => 'required|in:approved,rejected',
         ]);
@@ -63,6 +76,8 @@ class ClaimController extends Controller
 
         if ($request->status === 'approved') {
             $claim->item->update(['status' => 'claimed']);
+            // Reject all other pending claims for this item
+            $claim->item->claims()->where('id', '!=', $claim->id)->where('status', 'pending')->update(['status' => 'rejected']);
         }
 
         return response()->json([

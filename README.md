@@ -1,8 +1,8 @@
-# StudentHive
+# Campus Lost & Found Portal
 
-Student Dorm & Boarding House Marketplace — a CS 3-1 application development project.
+Campus Lost & Found Portal — a CS 3-1 application development project.
 
-Students can browse and compare boarding houses/dormitories near campus, save favorites, and request room bookings. Landlords can manage their listings and respond to booking requests. Admins oversee accounts.
+Students can report lost or found items around campus, browse listings, and submit claims to recover their belongings. Landlords/admins can oversee items and mark them as resolved.
 
 ## Tech stack
 
@@ -14,8 +14,14 @@ Students can browse and compare boarding houses/dormitories near campus, save fa
 
 ```
 backend/        Laravel API (routes/api.php, app/Http/Controllers, app/Models, database/)
-frontend/       Next.js app (app/(site), app/dashboard, app/landlord, app/favorites, ...)
+frontend/       Next.js app (app/, app/components, app/context, app/lib/)
 ```
+
+## Features
+
+- **Students:** Report lost items, report found items, browse listings, submit claims, view claim status
+- **Admins:** View all items, mark items as resolved, view system statistics
+- **Auth:** Register (student/admin), login, logout
 
 ## Getting started
 
@@ -30,9 +36,9 @@ php artisan migrate --seed
 php artisan serve        # http://127.0.0.1:8000
 ```
 
-Seed accounts (password `password`):
-- `admin@studenthive.test` (admin)
-- landlord & student accounts are seeded automatically
+Seed accounts:
+- `admin@lostfound.test` / `password` (admin)
+- Student accounts are seeded automatically
 
 ### Frontend (Next.js)
 
@@ -45,15 +51,21 @@ npm run dev              # http://localhost:3000
 
 Make sure `NEXT_PUBLIC_API_URL` points at your running Laravel API.
 
-## Features
+## Routes
 
-- Browse boarding houses & dorms with filters
-- Listing details, photos, rooms, amenities, reviews
-- Student: favorites, booking requests, booking history
-- Landlord: create/edit listings, manage rooms, respond to bookings
-- Auth: register (student/landlord), login, logout
+| Page | Description |
+|------|-------------|
+| `/` | Browse all lost & found items |
+| `/report-lost` | Report a lost item (student) |
+| `/report-found` | Report a found item (student) |
+| `/items/[id]` | View item details & submit claim |
+| `/dashboard` | Student dashboard — my items |
+| `/claims` | Student claims — claim status |
+| `/admin` | Admin dashboard — stats & all items |
+| `/login` | Sign in |
+| `/register` | Create account |
 
 ## Notes
 
-- This is an original project built for our CS 3-1 group. It takes architectural inspiration (Next.js + Laravel API) from reference materials but uses its own domain, data, and code.
+- This is an original project built for our CS 3-1 group.
 - Images are placeholder paths; configure Laravel storage (`php artisan storage:link`) for real uploads.
