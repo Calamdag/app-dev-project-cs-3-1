@@ -2,26 +2,26 @@ const BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8000/api'
 
 export function getToken(): string | null {
   if (typeof window === 'undefined') return null
-  return localStorage.getItem('sh_token')
+  return localStorage.getItem('lf_token')
 }
 
 export function setToken(token: string): void {
   if (typeof window === 'undefined') return
-  localStorage.setItem('sh_token', token)
+  localStorage.setItem('lf_token', token)
 }
 
 export function removeToken(): void {
   if (typeof window === 'undefined') return
-  localStorage.removeItem('sh_token')
+  localStorage.removeItem('lf_token')
 }
 
 export type ApiUser = {
   id: number
   name: string
   email: string
-  role: 'student' | 'landlord' | 'admin'
+  role: 'student' | 'admin'
   phone?: string | null
-  address?: string | null
+  student_id?: string | null
 }
 
 async function request(path: string, init: RequestInit = {}): Promise<Response> {

@@ -16,9 +16,9 @@ class AuthController extends Controller
             'name' => 'required|string|max:255',
             'email' => 'required|string|email|max:255|unique:users',
             'password' => 'required|string|min:6|confirmed',
-            'role' => 'required|in:student,landlord',
+            'role' => 'required|in:student,admin',
             'phone' => 'nullable|string|max:20',
-            'address' => 'nullable|string|max:255',
+            'student_id' => 'nullable|string|max:50',
         ]);
 
         $user = User::create([
@@ -27,7 +27,7 @@ class AuthController extends Controller
             'password' => Hash::make($request->password),
             'role' => $request->role,
             'phone' => $request->phone,
-            'address' => $request->address,
+            'student_id' => $request->student_id,
             'api_token' => Str::random(60),
         ]);
 
@@ -73,6 +73,6 @@ class AuthController extends Controller
 
     public function me(Request $request)
     {
-        return response()->json($request->user()->only(['id', 'name', 'email', 'role', 'phone', 'address']));
+        return response()->json($request->user()->only(['id', 'name', 'email', 'role', 'phone', 'student_id']));
     }
 }

@@ -32,8 +32,8 @@ export default function LoginPage() {
             <div className="max-w-md w-full">
                 <div className="bg-white p-8 md:p-10 rounded-2xl shadow-lg border border-slate-200">
                     <Link href="/" className="mb-6 inline-block flex items-center gap-2">
-                        <span className="bg-indigo-600 text-white rounded-lg p-1.5">🏠</span>
-                        <span className="text-xl font-bold text-indigo-600 tracking-tight">StudentHive</span>
+                        <span className="bg-indigo-600 text-white rounded-lg p-1.5">🔍</span>
+                        <span className="text-xl font-bold text-indigo-600 tracking-tight">Campus Lost & Found</span>
                     </Link>
                     <h1 className="text-2xl md:text-3xl font-bold text-slate-900 mb-2">Welcome back</h1>
                     <p className="text-slate-600 mb-8">Please sign in to continue.</p>

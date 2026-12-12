@@ -1,0 +1,73 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Claim;
+use App\Models\Item;
+use Illuminate\Http\Request;
+
+class ClaimController extends Controller
+{
+    public function store(Request $request)
+    {
+        $request->validate([
+            'item_id' => 'required|exists:items,id',
+            'message' => 'nullable|string|max:1000',
+        ]);
+
+        $item = Item::findOrFail($request->item_id);
+
+        if ($item->user_id === $request->user()->id) {
+            abort(403, 'You cannot claim your own item.');
+        }
+
+        $claim = $request->user()->claims()->create([
+            'item_id' => $request->item_id,
+            'message' => $request->message,
+            'status' => 'pending',
+        ]);
+
+        return response()->json([
+            'message' => 'Claim submitted successfully.',
+            'claim' => $claim->load('item'),
+        ], 201);
+    }
+
+    public function index(Request $request)
+    {
+        $claims = $request->user()->claims()->with('item.images')->latest()->paginate(12);
+        return response()->json($claims);
+    }
+
+    public function forItem(Request $request, Item $item)
+    {
+        if ($item->user_id !== $request->user()->id && ! $request->user()->isAdmin()) {
+            abort(403, 'You can only view claims for your own items.');
+        }
+
+        $claims = $item->claims()->with('user')->latest()->paginate(12);
+        return response()->json($claims);
+    }
+
+    public function respond(Request $request, Claim $claim)
+    {
+        if ($claim->item->user_id !== $request->user()->id && ! $request->user()->isAdmin()) {
+            abort(403, 'You can only respond to claims for your own items.');
+        }
+
+        $request->validate([
+            'status' => 'required|in:approved,rejected',
+        ]);
+
+        $claim->update(['status' => $request->status]);
+
+        if ($request->status === 'approved') {
+            $claim->item->update(['status' => 'claimed']);
+        }
+
+        return response()->json([
+            'message' => 'Claim ' . $request->status . ' successfully.',
+            'claim' => $claim->load('item', 'user'),
+        ]);
+    }
+}

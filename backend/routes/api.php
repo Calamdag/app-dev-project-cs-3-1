@@ -1,12 +1,9 @@
 <?php
 
+use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AuthController;
-use App\Http\Controllers\BookingController;
-use App\Http\Controllers\FavoriteController;
-use App\Http\Controllers\ListingController;
-use App\Http\Controllers\ReviewController;
-use App\Http\Controllers\RoomController;
-use App\Http\Controllers\RoommatePreferenceController;
+use App\Http\Controllers\ClaimController;
+use App\Http\Controllers\ItemController;
 use Illuminate\Support\Facades\Route;
 
 // Public auth
@@ -19,45 +16,27 @@ Route::middleware('auth:api')->group(function () {
     Route::get('/me', [AuthController::class, 'me']);
 });
 
-// Public listings
-Route::get('/listings', [ListingController::class, 'index']);
-Route::get('/listings/{listing}', [ListingController::class, 'show']);
-Route::get('/listings/{listing}/reviews', [ReviewController::class, 'forListing']);
+// Public items
+Route::get('/items', [ItemController::class, 'index']);
+Route::get('/items/{item}', [ItemController::class, 'show']);
 
-// Landlord listings
+// Protected items
 Route::middleware('auth:api')->group(function () {
-    Route::get('/listings/mine', [ListingController::class, 'mine']);
-    Route::post('/listings', [ListingController::class, 'store']);
-    Route::put('/listings/{listing}', [ListingController::class, 'update']);
-    Route::delete('/listings/{listing}', [ListingController::class, 'destroy']);
+    Route::get('/items/mine', [ItemController::class, 'mine']);
+    Route::post('/items', [ItemController::class, 'store']);
+    Route::put('/items/{item}', [ItemController::class, 'update']);
+    Route::delete('/items/{item}', [ItemController::class, 'destroy']);
 
-    Route::post('/rooms', [RoomController::class, 'store']);
-    Route::put('/rooms/{room}', [RoomController::class, 'update']);
-    Route::delete('/rooms/{room}', [RoomController::class, 'destroy']);
+    // Claims
+    Route::post('/claims', [ClaimController::class, 'store']);
+    Route::get('/claims/mine', [ClaimController::class, 'index']);
+    Route::get('/items/{item}/claims', [ClaimController::class, 'forItem']);
+    Route::put('/claims/{claim}/respond', [ClaimController::class, 'respond']);
 
-    Route::post('/bookings/{booking}/respond', [BookingController::class, 'respond']);
-});
-
-// Student favorites
-Route::middleware('auth:api')->group(function () {
-    Route::get('/favorites', [FavoriteController::class, 'index']);
-    Route::post('/favorites', [FavoriteController::class, 'store']);
-    Route::delete('/favorites/{listing}', [FavoriteController::class, 'destroy']);
-});
-
-// Student bookings
-Route::middleware('auth:api')->group(function () {
-    Route::post('/bookings', [BookingController::class, 'store']);
-    Route::get('/bookings', [BookingController::class, 'index']);
-});
-
-// Student reviews
-Route::middleware('auth:api')->group(function () {
-    Route::post('/reviews', [ReviewController::class, 'store']);
-});
-
-// Student roommate preferences
-Route::middleware('auth:api')->group(function () {
-    Route::get('/roommate-preferences', [RoommatePreferenceController::class, 'index']);
-    Route::post('/roommate-preferences', [RoommatePreferenceController::class, 'store']);
+    // Admin
+    Route::middleware('can:admin')->group(function () {
+        Route::get('/admin/stats', [AdminController::class, 'stats']);
+        Route::get('/admin/items', [AdminController::class, 'items']);
+        Route::put('/admin/items/{item}/resolve', [AdminController::class, 'resolve']);
+    });
 });

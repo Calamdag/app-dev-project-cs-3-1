@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import { AuthProvider } from "@/context/AuthContext";
-import "@/app/globals.css";
 
 export const metadata: Metadata = {
-    title: "StudentHive",
-    description: "Student Dorm & Boarding House Marketplace",
+    title: "Campus Lost & Found",
+    description: "Report and claim lost and found items on campus",
 };
 
 export default function RootLayout({children}: {children: React.ReactNode;}){

@@ -7,14 +7,8 @@ use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 
-/**
- * @extends Factory<User>
- */
 class UserFactory extends Factory
 {
-    /**
-     * The current password being used by the factory.
-     */
     protected static ?string $password;
 
     public function definition(): array
@@ -25,22 +19,9 @@ class UserFactory extends Factory
             'email_verified_at' => now(),
             'password' => static::$password ??= Hash::make('password'),
             'remember_token' => Str::random(10),
-            'role' => fake()->randomElement(['student', 'landlord']),
+            'role' => 'student',
             'phone' => '+63 ' . fake()->numerify('9## ### ####'),
-            'address' => fake()->randomElement([
-                'Brgy. Commonwealth, Quezon City, Metro Manila',
-                'Brgy. San Antonio, Pasig City, Metro Manila',
-                'Brgy. Poblacion, Makati City, Metro Manila',
-                'Brgy. Central, Cebu City, Cebu',
-                'Brgy. Camp 7, Baguio City, Benguet',
-            ]),
+            'student_id' => fake()->numerify('20#######'),
         ];
-    }
-
-    public function unverified(): static
-    {
-        return $this->state(fn (array $attributes) => [
-            'email_verified_at' => null,
-        ]);
     }
 }

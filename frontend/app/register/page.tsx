@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useAuth } from "@/context/AuthContext";
 import { useRouter } from "next/navigation";
 
-type Role = 'student' | 'landlord';
+type Role = 'student' | 'admin';
 
 export default function RegisterPage() {
     const { register } = useAuth();
@@ -17,7 +17,7 @@ export default function RegisterPage() {
         password_confirmation: '',
         role: 'student' as Role,
         phone: '',
-        address: '',
+        student_id: '',
     });
     const [error, setError] = useState("");
     const [submitting, setSubmitting] = useState(false);
@@ -41,11 +41,11 @@ export default function RegisterPage() {
             <div className="max-w-md w-full">
                 <div className="bg-white p-8 md:p-10 rounded-2xl shadow-lg border border-slate-200">
                     <Link href="/" className="mb-6 inline-block flex items-center gap-2">
-                        <span className="bg-indigo-600 text-white rounded-lg p-1.5">🏠</span>
-                        <span className="text-xl font-bold text-indigo-600 tracking-tight">StudentHive</span>
+                        <span className="bg-indigo-600 text-white rounded-lg p-1.5">🔍</span>
+                        <span className="text-xl font-bold text-indigo-600 tracking-tight">Campus Lost & Found</span>
                     </Link>
                     <h1 className="text-2xl md:text-3xl font-bold text-slate-900 mb-2">Create an account</h1>
-                    <p className="text-slate-600 mb-8">Join StudentHive as a renter or a landlord.</p>
+                    <p className="text-slate-600 mb-8">Join Campus Lost & Found.</p>
 
                     {error && (
                         <div className="mb-6 p-4 rounded-lg bg-red-50 text-red-700 text-sm border border-red-100">
@@ -92,9 +92,37 @@ export default function RegisterPage() {
                                 value={form.role}
                                 onChange={(e) => setForm({ ...form, role: e.target.value as Role })}
                             >
-                                <option value="student">Student (renter)</option>
-                                <option value="landlord">Landlord (property owner)</option>
+                                <option value="student">Student</option>
+                                <option value="admin">Admin</option>
                             </select>
+                        </div>
+                        <div>
+                            <label htmlFor="student_id" className="block text-sm font-medium text-slate-700 mb-2">
+                                Student ID (optional)
+                            </label>
+                            <input
+                                id="student_id"
+                                type="text"
+                                autoComplete="student-id"
+                                className="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none text-sm text-slate-900 placeholder-text-slate-400"
+                                value={form.student_id}
+                                onChange={(e) => setForm({ ...form, student_id: e.target.value })}
+                                placeholder="e.g. 202300123"
+                            />
+                        </div>
+                        <div>
+                            <label htmlFor="phone" className="block text-sm font-medium text-slate-700 mb-2">
+                                Phone (optional)
+                            </label>
+                            <input
+                                id="phone"
+                                type="tel"
+                                autoComplete="tel"
+                                className="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none text-sm text-slate-900 placeholder-text-slate-400"
+                                value={form.phone}
+                                onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                                placeholder="+63 9xx xxx xxxx"
+                            />
                         </div>
                         <div>
                             <label htmlFor="password" className="block text-sm font-medium text-slate-700 mb-2">

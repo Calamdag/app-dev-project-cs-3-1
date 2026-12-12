@@ -5,11 +5,9 @@ import { api, getToken, removeToken, setToken, type ApiUser } from '@/lib/api'
 
 interface AuthContextType {
   user: ApiUser | null
-  token: string | null
   loading: boolean
   isAuthenticated: boolean
   isStudent: boolean
-  isLandlord: boolean
   isAdmin: boolean
   login: (email: string, password: string) => Promise<void>
   register: (data: {
@@ -17,9 +15,9 @@ interface AuthContextType {
     email: string
     password: string
     password_confirmation: string
-    role: 'student' | 'landlord'
+    role: 'student' | 'admin'
     phone?: string
-    address?: string
+    student_id?: string
   }) => Promise<void>
   logout: () => void
 }
@@ -34,7 +32,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const isAuthenticated = !!user
   const isStudent = user?.role === 'student'
-  const isLandlord = user?.role === 'landlord'
   const isAdmin = user?.role === 'admin'
 
   useEffect(() => {
@@ -65,9 +62,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     email: string
     password: string
     password_confirmation: string
-    role: 'student' | 'landlord'
+    role: 'student' | 'admin'
     phone?: string
-    address?: string
+    student_id?: string
   }) => {
     const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8000/api'}/register`, {
       method: 'POST',
@@ -90,11 +87,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const value = {
     user,
-    token,
     loading,
     isAuthenticated,
     isStudent,
-    isLandlord,
     isAdmin,
     login,
     register,
