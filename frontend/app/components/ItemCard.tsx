@@ -20,8 +20,8 @@ type ItemCardProps = {
 };
 
 const TYPE_CONFIG: Record<string, { color: string; bg: string; icon: string }> = {
-    lost: { color: 'bg-red-50 text-red-700 border-red-100', bg: 'from-red-50/50 to-orange-50/50', icon: '🔍' },
-    found: { color: 'bg-emerald-50 text-emerald-700 border-emerald-100', bg: 'from-emerald-50/50 to-green-50/50', icon: '📦' },
+    lost: { color: 'text-red-600', bg: 'bg-red-50 border-red-200', icon: '&#x1F50D;' },
+    found: { color: 'text-emerald-600', bg: 'bg-emerald-50 border-emerald-200', icon: '&#x1F4E6;' },
 };
 
 const CATEGORY_LABELS: Record<string, string> = {
@@ -40,8 +40,8 @@ export default function ItemCard({ item }: ItemCardProps) {
     const firstImage = item.images[0];
 
     return (
-        <article className="flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm hover:shadow-lg transition-all duration-300">
-            <div className="relative h-60 bg-gradient-to-b from-slate-100 to-slate-200 overflow-hidden">
+        <article className="flex flex-col overflow-hidden rounded-2xl border border-silver bg-white shadow-sm hover:shadow-md transition-all duration-300 group">
+            <div className="relative h-60 bg-silver overflow-hidden">
                 {firstImage ? (
                     <img
                         src={`http://127.0.0.1:8000/storage/${firstImage.image_path}`}
@@ -50,11 +50,11 @@ export default function ItemCard({ item }: ItemCardProps) {
                         loading="lazy"
                     />
                 ) : (
-                    <div className="h-full w-full flex flex-col items-center justify-center text-slate-400">
+                    <div className="h-full w-full flex flex-col items-center justify-center text-gray-400">
                         <span className="text-4xl">{config.icon}</span>
                     </div>
                 )}
-                <span className={`absolute top-4 left-4 px-3 py-1.5 rounded-md text-xs font-semibold border ${config.color}`}>
+                <span className={`absolute top-4 left-4 px-3 py-1.5 rounded-md text-xs font-semibold border ${config.color} ${config.bg}`}>
                     {item.type === 'lost' ? 'Lost' : 'Found'}
                 </span>
                 {item.status === 'resolved' && (
@@ -67,7 +67,7 @@ export default function ItemCard({ item }: ItemCardProps) {
                 <div className="flex justify-between items-start mb-2">
                     <Link
                         href={`/items/${item.id}`}
-                        className="text-lg font-bold text-slate-900 hover:text-indigo-600 line-clamp-1"
+                        className="text-lg font-bold text-gray-900 hover:text-yellow-600 line-clamp-1 group-hover:text-yellow-600 transition-colors"
                         title={item.title}
                     >
                         {item.title}
@@ -77,20 +77,20 @@ export default function ItemCard({ item }: ItemCardProps) {
                     {item.description}
                 </p>
                 <div className="flex flex-wrap gap-1.5 mb-5">
-                    <span className={`px-2.5 py-1 rounded bg-slate-100 text-[10px] text-slate-600 border border-slate-200 uppercase tracking-tighter`}>
+                    <span className={`px-2.5 py-1 rounded bg-gray-900/10 text-[10px] text-gray-600 border border-gray-300 uppercase tracking-tighter`}>
                         {CATEGORY_LABELS[item.category] || item.category}
                     </span>
-                    <span className={`px-2.5 py-1 rounded bg-slate-100 text-[10px] text-slate-600 border border-slate-200 uppercase tracking-tighter`}>
+                    <span className={`px-2.5 py-1 rounded bg-gray-900/10 text-[10px] text-gray-600 border border-gray-300 uppercase tracking-tighter`}>
                         {item.location}
                     </span>
                 </div>
-                <div className="mt-auto flex items-center justify-between pt-5 border-t border-slate-100">
+                <div className="mt-auto flex items-center justify-between pt-5 border-t border-silver">
                     <div className="text-left">
-                        <p className="text-xs text-slate-500 uppercase tracking-wider">Reported by</p>
-                        <p className="text-sm font-medium text-slate-900">{item.user.name}</p>
+                        <p className="text-xs text-gray-500 uppercase tracking-wider">Reported by</p>
+                        <p className="text-sm font-medium text-gray-900">{item.user.name}</p>
                     </div>
                     <div className="text-right">
-                        <p className="text-xs text-slate-500">
+                        <p className="text-xs text-gray-500">
                             {new Date(item.created_at).toLocaleDateString()}
                         </p>
                     </div>

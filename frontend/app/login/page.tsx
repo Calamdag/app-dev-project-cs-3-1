@@ -28,46 +28,46 @@ export default function LoginPage() {
     };
 
     return (
-        <div className="min-h-[calc(100vh-160px)] flex items-center justify-center bg-slate-50 px-4">
+        <div className="min-h-[calc(100vh-160px)] flex items-center justify-center bg-gray-900 px-4">
             <div className="max-w-md w-full">
-                <div className="bg-white p-8 md:p-10 rounded-2xl shadow-lg border border-slate-200">
+                <div className="bg-white p-8 md:p-10 rounded-2xl shadow-lg border border-silver">
                     <Link href="/" className="mb-6 inline-block flex items-center gap-2">
-                        <span className="bg-indigo-600 text-white rounded-lg p-1.5">🔍</span>
-                        <span className="text-xl font-bold text-indigo-600 tracking-tight">Campus Lost & Found</span>
+                        <span className="bg-yellow-500 text-gray-900 rounded-lg p-1.5">&#x1F50D;</span>
+                        <span className="text-xl font-bold text-gray-900 tracking-tight">Campus Lost &amp; Found</span>
                     </Link>
-                    <h1 className="text-2xl md:text-3xl font-bold text-slate-900 mb-2">Welcome back</h1>
+                    <h1 className="text-2xl md:text-3xl font-bold text-gray-900 mb-2">Welcome back</h1>
                     <p className="text-slate-600 mb-8">Please sign in to continue.</p>
 
                     {error && (
-                        <div className="mb-6 p-4 rounded-lg bg-red-50 text-red-700 text-sm border border-red-100">
+                        <div className="mb-6 p-4 rounded-lg bg-red-50 text-red-700 text-sm border border-red-200">
                             {error}
                         </div>
                     )}
 
                     <form onSubmit={handleLogin} className="space-y-5">
                         <div>
-                            <label htmlFor="email" className="block text-sm font-medium text-slate-700 mb-2">
+                            <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">
                                 Email Address
                             </label>
                             <input
                                 id="email"
                                 type="email"
                                 autoComplete="email"
-                                className="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none text-sm text-slate-900 placeholder-text-slate-400"
+                                className="w-full px-4 py-3 rounded-lg border border-gray-400 focus:ring-2 focus:ring-yellow-500 outline-none text-sm text-gray-900 placeholder-text-gray-400"
                                 value={email}
                                 onChange={(e) => setEmail(e.target.value)}
                                 required
                             />
                         </div>
                         <div>
-                            <label htmlFor="password" className="block text-sm font-medium text-slate-700 mb-2">
+                            <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-2">
                                 Password
                             </label>
                             <input
                                 id="password"
                                 type="password"
                                 autoComplete="current-password"
-                                className="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none text-sm text-slate-900 placeholder-text-slate-400"
+                                className="w-full px-4 py-3 rounded-lg border border-gray-400 focus:ring-2 focus:ring-yellow-500 outline-none text-sm text-gray-900 placeholder-text-gray-400"
                                 value={password}
                                 onChange={(e) => setPassword(e.target.value)}
                                 required
@@ -76,15 +76,15 @@ export default function LoginPage() {
                         <button
                             type="submit"
                             disabled={submitting}
-                            className="w-full bg-indigo-600 text-white py-3.5 rounded-lg text-sm font-semibold hover:bg-indigo-700 disabled:opacity-70 transition-colors shadow-sm"
+                            className="w-full bg-yellow-500 text-gray-900 py-3.5 rounded-lg text-sm font-semibold hover:bg-yellow-400 disabled:opacity-70 transition-colors shadow-sm"
                         >
                             {submitting ? "Signing in..." : "Log In"}
                         </button>
                     </form>
 
-                    <p className="mt-8 text-center text-sm text-slate-600">
+                    <p className="mt-8 text-center text-sm text-gray-600">
                         Don't have an account?{" "}
-                        <Link href="/register" className="text-indigo-600 font-semibold hover:underline">
+                        <Link href="/register" className="text-yellow-600 font-semibold hover:text-yellow-500">
                             Sign up
                         </Link>
                     </p>

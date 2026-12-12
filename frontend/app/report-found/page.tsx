@@ -52,27 +52,27 @@ export default function ReportFoundPage() {
     return (
         <div className="max-w-2xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
             <div className="mb-8 flex items-center gap-2">
-                <Link href="/" className="text-indigo-600 hover:underline text-sm">← Browse</Link>
-                <span className="text-slate-400 text-sm">&gt;</span>
-                <h1 className="text-2xl font-bold text-slate-900">Report Found Item</h1>
+                <Link href="/" className="text-gray-600 hover:text-yellow-600 text-sm">&#8592; Browse</Link>
+                <span className="text-gray-400 text-sm">&gt;</span>
+                <h1 className="text-2xl font-bold text-gray-900">Report Found Item</h1>
             </div>
 
-            <div className="bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-slate-200 space-y-6">
+            <div className="bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-silver space-y-6">
                 {error && (
-                    <div className="p-4 rounded-lg bg-red-50 text-red-700 text-sm border border-red-100">
+                    <div className="p-4 rounded-lg bg-red-50 text-red-700 text-sm border border-red-200">
                         {error}
                     </div>
                 )}
                 {message && (
-                    <div className="p-4 rounded-lg bg-emerald-50 text-emerald-700 text-sm border border-emerald-100">
+                    <div className="p-4 rounded-lg bg-green-50 text-green-700 text-sm border border-green-200">
                         {message}
                     </div>
                 )}
                 <form onSubmit={handleSubmit} className="space-y-5">
                     <div>
-                        <label className="block text-sm font-medium text-slate-700 mb-2">Item title</label>
+                        <label className="block text-sm font-medium text-gray-700 mb-2">Item title</label>
                         <input
-                            className="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 outline-none text-sm text-slate-900"
+                            className="w-full px-4 py-3 rounded-lg border border-gray-400 focus:ring-2 focus:ring-yellow-500 outline-none text-sm text-gray-900 placeholder-text-gray-400"
                             value={form.title}
                             onChange={(e) => setForm({ ...form, title: e.target.value })}
                             placeholder="e.g. Student ID, Blue Wallet"
@@ -80,9 +80,9 @@ export default function ReportFoundPage() {
                         />
                     </div>
                     <div>
-                        <label className="block text-sm font-medium text-slate-700 mb-2">Description</label>
+                        <label className="block text-sm font-medium text-gray-700 mb-2">Description</label>
                         <textarea
-                            className="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 outline-none text-sm text-slate-900"
+                            className="w-full px-4 py-3 rounded-lg border border-gray-400 focus:ring-2 focus:ring-yellow-500 outline-none text-sm text-gray-900 placeholder-text-gray-400"
                             rows={3}
                             value={form.description}
                             onChange={(e) => setForm({ ...form, description: e.target.value })}
@@ -92,9 +92,9 @@ export default function ReportFoundPage() {
                     </div>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div>
-                            <label className="block text-sm font-medium text-slate-700 mb-2">Category</label>
+                            <label className="block text-sm font-medium text-gray-700 mb-2">Category</label>
                             <select
-                                className="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 outline-none text-sm text-slate-900 bg-white"
+                                className="w-full px-4 py-3 rounded-lg border border-gray-400 focus:ring-2 focus:ring-yellow-500 outline-none text-sm text-gray-900 bg-white appearance-none cursor-pointer"
                                 value={form.category}
                                 onChange={(e) => setForm({ ...form, category: e.target.value })}
                             >
@@ -109,9 +109,9 @@ export default function ReportFoundPage() {
                             </select>
                         </div>
                         <div>
-                            <label className="block text-sm font-medium text-slate-700 mb-2">Location found</label>
+                            <label className="block text-sm font-medium text-gray-700 mb-2">Location found</label>
                             <input
-                                className="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 outline-none text-sm text-slate-900"
+                                className="w-full px-4 py-3 rounded-lg border border-gray-400 focus:ring-2 focus:ring-yellow-500 outline-none text-sm text-gray-900 placeholder-text-gray-400"
                                 value={form.location}
                                 onChange={(e) => setForm({ ...form, location: e.target.value })}
                                 placeholder="e.g. Library, Canteen"
@@ -121,9 +121,9 @@ export default function ReportFoundPage() {
                     </div>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div>
-                            <label className="block text-sm font-medium text-slate-700 mb-2">Contact email</label>
+                            <label className="block text-sm font-medium text-gray-700 mb-2">Contact email</label>
                             <input
-                                className="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 outline-none text-sm text-slate-900"
+                                className="w-full px-4 py-3 rounded-lg border border-gray-400 focus:ring-2 focus:ring-yellow-500 outline-none text-sm text-gray-900 placeholder-text-gray-400"
                                 type="email"
                                 value={form.contact_email}
                                 onChange={(e) => setForm({ ...form, contact_email: e.target.value })}
@@ -131,19 +131,20 @@ export default function ReportFoundPage() {
                             />
                         </div>
                         <div>
-                            <label className="block text-sm font-medium text-slate-700 mb-2">Contact phone (optional)</label>
+                            <label className="block text-sm font-medium text-gray-700 mb-2">Contact phone (optional)</label>
                             <input
-                                className="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 outline-none text-sm text-slate-900"
+                                className="w-full px-4 py-3 rounded-lg border border-gray-400 focus:ring-2 focus:ring-yellow-500 outline-none text-sm text-gray-900 placeholder-text-gray-400"
                                 type="tel"
                                 value={form.contact_phone}
                                 onChange={(e) => setForm({ ...form, contact_phone: e.target.value })}
+                                placeholder="+63 9xx xxx xxxx"
                             />
                         </div>
                     </div>
                     <button
                         type="submit"
                         disabled={submitting}
-                        className="w-full bg-indigo-600 text-white py-3.5 rounded-lg text-sm font-semibold hover:bg-indigo-700 disabled:opacity-70 transition-colors shadow-sm"
+                        className="w-full bg-yellow-500 text-gray-900 py-3.5 rounded-lg text-sm font-semibold hover:bg-yellow-400 disabled:opacity-70 transition-colors shadow-sm inline-flex items-center justify-center gap-2"
                     >
                         {submitting ? "Reporting..." : "Report Found Item"}
                     </button>

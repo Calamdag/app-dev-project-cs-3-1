@@ -25,10 +25,10 @@ type Item = {
 const ItemLoading = () => (
     <section className="py-20 max-w-5xl mx-auto px-4 text-center">
         <div className="max-w-2xl mx-auto">
-            <div className="h-64 bg-slate-200 rounded-xl mb-6 animate-pulse" />
-            <div className="flex justify-center space-x-2 mt-8">
+            <div className="h-64 bg-silver rounded-xl mb-6 animate-pulse" />
+            <div className="flex justify-center space-x-3 mt-8">
                 {[1, 2, 3].map((i) => (
-                    <div key={i} className="h-8 w-8 rounded-full bg-slate-200 animate-pulse" />
+                    <div key={i} className="h-8 w-8 rounded-full bg-yellow-500/20 animate-pulse" />
                 ))}
             </div>
         </div>
@@ -80,7 +80,6 @@ const ItemContent = () => {
                 }),
             });
             setSubmitting(false);
-            // Refresh to show claim status
             const data = await api(`/items/${item!.id}`);
             setItem(data);
             const claims = await api(`/items/${item!.id}/claims`);
@@ -116,9 +115,9 @@ const ItemContent = () => {
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
                         </svg>
                     </div>
-                    <h1 className="text-2xl font-bold text-slate-900 mb-2">Item not found</h1>
+                    <h1 className="text-2xl font-bold text-gray-900 mb-2">Item not found</h1>
                     {error && <p className="text-red-600 mb-6">{error}</p>}
-                    <Link href="/" className="bg-indigo-600 text-white px-6 py-2.5 rounded-lg hover:bg-indigo-700 transition-colors inline-block">
+                    <Link href="/" className="bg-yellow-500 text-gray-900 px-6 py-2.5 rounded-lg hover:bg-yellow-400 transition-colors inline-block">
                         Back to browse
                     </Link>
                 </div>
@@ -127,8 +126,8 @@ const ItemContent = () => {
     }
 
     const TYPE_CONFIG: Record<string, { color: string; icon: string }> = {
-        lost: { color: 'text-red-700', icon: '🔍' },
-        found: { color: 'text-emerald-700', icon: '📦' },
+        lost: { color: 'text-red-600', icon: '&#x1F50D;' },
+        found: { color: 'text-emerald-600', icon: '&#x1F4E6;' },
     };
     const config = TYPE_CONFIG[item.type] ?? TYPE_CONFIG.found;
     const firstImage = item.images[0];
@@ -137,19 +136,19 @@ const ItemContent = () => {
 
     return (
         <section className="py-8 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-            <nav className="mb-6 text-sm text-slate-500">
-                <Link href="/" className="text-indigo-600 hover:underline">Browse</Link>
-                <span className="mx-2 text-slate-400">&gt;</span>
-                <span className="text-slate-900 font-medium">{item.title}</span>
+            <nav className="mb-6 text-sm text-gray-500">
+                <Link href="/" className="text-gray-600 hover:text-yellow-600">Browse</Link>
+                <span className="mx-2 text-gray-400">&gt;</span>
+                <span className="text-gray-900 font-medium">{item.title}</span>
             </nav>
 
             <div className="grid lg:grid-cols-12 gap-8">
                 <div className="lg:col-span-7 space-y-6">
-                    <div className="relative h-80 rounded-2xl border border-slate-200 overflow-hidden bg-slate-100 shadow-sm">
+                    <div className="relative h-80 rounded-2xl border border-silver overflow-hidden bg-silver shadow-sm">
                         {firstImage ? (
                             <img src={`http://127.0.0.1:8000/storage/${firstImage.image_path}`} alt={item.title} className="h-full w-full object-cover" />
                         ) : (
-                            <div className="h-full flex flex-col items-center justify-center text-slate-400">
+                            <div className="h-full flex flex-col items-center justify-center text-gray-400">
                                 <span className="text-6xl">{config.icon}</span>
                             </div>
                         )}
@@ -161,7 +160,7 @@ const ItemContent = () => {
                                     key={img.id}
                                     src={`http://127.0.0.1:8000/storage/${img.image_path}`}
                                     alt=""
-                                    className="h-24 w-full rounded-xl border border-slate-200 object-cover cursor-pointer hover:ring-2 hover:ring-indigo-500 transition-colors"
+                                    className="h-24 w-full rounded-xl border border-silver object-cover cursor-pointer hover:ring-2 hover:ring-yellow-500 transition-colors"
                                 />
                             ))}
                         </div>
@@ -170,13 +169,13 @@ const ItemContent = () => {
 
                 <div className="lg:col-span-5 space-y-6">
                     <div className="space-y-3">
-                        <h1 className="text-2xl md:text-3xl font-bold text-slate-900">{item.title}</h1>
+                        <h1 className="text-2xl md:text-3xl font-bold text-gray-900">{item.title}</h1>
                         <div className="flex items-center gap-2 mb-3">
-                            <span className={`px-2.5 py-1 rounded-md text-xs font-semibold border ${item.type === 'lost' ? 'bg-red-50 text-red-700 border-red-100' : 'bg-emerald-50 text-emerald-700 border-emerald-100'}`}>
+                            <span className={`px-2.5 py-1 rounded-md text-xs font-semibold border ${item.type === 'lost' ? 'bg-red-50 text-red-600 border-red-200' : 'bg-emerald-50 text-emerald-600 border-emerald-200'}`}>
                                 {item.type === 'lost' ? 'Lost' : 'Found'}
                             </span>
                             {item.status === 'resolved' && (
-                                <span className="px-2.5 py-1 rounded-md text-xs font-semibold border bg-green-100 text-green-700 border-green-100">
+                                <span className="px-2.5 py-1 rounded-md text-xs font-semibold border bg-green-100 text-green-600 border-green-200">
                                     Resolved
                                 </span>
                             )}
@@ -184,39 +183,39 @@ const ItemContent = () => {
                         <p className="text-slate-600 leading-relaxed">{item.description}</p>
                         <div className="mt-5 space-y-2 text-sm">
                             <div className="flex items-start gap-3">
-                                <span className="w-6 text-slate-400">📍</span>
-                                <p className="text-slate-600">{item.location}</p>
+                                <span className="w-6 text-gray-400">&#128205;</span>
+                                <p className="text-gray-600">{item.location}</p>
                             </div>
                             <div className="flex items-start gap-3">
-                                <span className="w-6 text-slate-400">🏷️</span>
-                                <p className="text-slate-600">{item.category.replace(/_/g, ' ')}</p>
+                                <span className="w-6 text-gray-400">&#128203;</span>
+                                <p className="text-gray-600">{item.category.replace(/_/g, ' ')}</p>
                             </div>
                             <div className="flex items-start gap-3">
-                                <span className="w-6 text-slate-400">✉️</span>
-                                <p className="text-slate-600">{item.contact_email}</p>
+                                <span className="w-6 text-gray-400">&#9993;</span>
+                                <p className="text-gray-600">{item.contact_email}</p>
                             </div>
                             {item.contact_phone && (
                                 <div className="flex items-start gap-3">
-                                    <span className="w-6 text-slate-400">📞</span>
-                                    <p className="text-slate-600">{item.contact_phone}</p>
+                                    <span className="w-6 text-gray-400">&#128222;</span>
+                                    <p className="text-gray-600">{item.contact_phone}</p>
                                 </div>
                             )}
                         </div>
-                        <p className="text-xs text-slate-400 mt-4 italic">
+                        <p className="text-xs text-gray-400 mt-4 italic">
                             Reported by {item.user.name} on {new Date(item.created_at).toLocaleDateString()}
                         </p>
                     </div>
 
                     {isAuthenticated && isStudent && item.status === 'open' && !myClaim && (
-                        <div className="bg-indigo-50 rounded-2xl p-5 border border-indigo-100 shadow-sm">
-                            <h3 className="text-sm font-bold text-indigo-900 uppercase tracking-wider mb-3">Claim this item</h3>
-                            <p className="text-sm text-indigo-700 mb-3">
+                        <div className="bg-yellow-50 rounded-2xl p-5 border border-yellow-200 shadow-sm">
+                            <h3 className="text-sm font-bold text-gray-900 uppercase tracking-wider mb-3">Claim this item</h3>
+                            <p className="text-sm text-gray-700 mb-3">
                                 If this belongs to you, submit a claim and the owner will contact you.
                             </p>
                             <button
                                 onClick={submitClaim}
                                 disabled={submitting}
-                                className="w-full bg-indigo-600 text-white py-3 rounded-xl text-sm font-semibold hover:bg-indigo-700 transition-colors shadow-sm disabled:opacity-70"
+                                className="w-full bg-yellow-500 text-gray-900 py-3 rounded-xl text-sm font-semibold hover:bg-yellow-400 transition-colors shadow-sm disabled:opacity-70"
                             >
                                 {submitting ? "Submitting..." : "Submit Claim"}
                             </button>
@@ -224,36 +223,36 @@ const ItemContent = () => {
                     )}
 
                     {myClaim && (
-                        <div className="bg-slate-50 rounded-2xl p-5 border border-slate-100 shadow-sm">
-                            <h3 className="text-sm font-bold text-slate-900 uppercase tracking-wider mb-3">Your Claim</h3>
-                            <p className="text-sm text-slate-600 mb-3">
-                                Status: <span className={`font-medium ${myClaim.status === 'approved' ? 'text-emerald-700' : myClaim.status === 'rejected' ? 'text-red-700' : 'text-amber-700'}`}>
+                        <div className="bg-gray-50 rounded-2xl p-5 border border-gray-200 shadow-sm">
+                            <h3 className="text-sm font-bold text-gray-900 uppercase tracking-wider mb-3">Your Claim</h3>
+                            <p className="text-sm text-gray-600 mb-3">
+                                Status: <span className={`font-medium ${myClaim.status === 'approved' ? 'text-green-600' : myClaim.status === 'rejected' ? 'text-red-600' : 'text-amber-600'}`}>
                                     {myClaim.status.charAt(0).toUpperCase() + myClaim.status.slice(1)}
                                 </span>
                             </p>
-                            {myClaim.message && <p className="text-sm text-slate-600 italic">"{myClaim.message}"</p>}
+                            {myClaim.message && <p className="text-sm text-gray-600 italic">"{myClaim.message}"</p>}
                         </div>
                     )}
 
                     {isOwner && item.claims.length > 0 && (
-                        <div className="bg-slate-50 rounded-2xl p-5 border border-slate-100 shadow-sm">
-                            <h3 className="text-sm font-bold text-slate-900 uppercase tracking-wider mb-3">Claims on your item</h3>
+                        <div className="bg-gray-50 rounded-2xl p-5 border border-gray-200 shadow-sm">
+                            <h3 className="text-sm font-bold text-gray-900 uppercase tracking-wider mb-3">Claims on your item</h3>
                             <div className="space-y-3">
                                 {item.claims.map((claim) => (
-                                    <div key={claim.id} className="p-4 bg-white rounded-xl border border-slate-200">
+                                    <div key={claim.id} className="p-4 bg-white rounded-xl border border-gray-200">
                                         <div className="flex justify-between items-start mb-2">
-                                            <span className="font-semibold text-slate-900 text-sm">{claim.user.name}</span>
-                                            <span className={`text-xs font-semibold ${claim.status === 'approved' ? 'text-emerald-700' : claim.status === 'rejected' ? 'text-red-700' : 'text-amber-700'}`}>
+                                            <span className="font-semibold text-gray-900 text-sm">{claim.user.name}</span>
+                                            <span className={`text-xs font-semibold px-2 py-1 rounded ${claim.status === 'approved' ? 'text-green-600 bg-green-50' : claim.status === 'rejected' ? 'text-red-600 bg-red-50' : 'text-amber-600 bg-amber-50'}`}>
                                                 {claim.status.charAt(0).toUpperCase() + claim.status.slice(1)}
                                             </span>
                                         </div>
-                                        <p className="text-sm text-slate-600">{claim.message || ''}</p>
+                                        <p className="text-sm text-gray-600">{claim.message || ''}</p>
                                         {claim.status === 'pending' && (
                                             <div className="flex gap-2 mt-3">
                                                 <button
                                                     onClick={() => respondToClaim(claim, 'approved')}
                                                     disabled={submitting}
-                                                    className="flex-1 bg-emerald-600 text-white py-2 rounded text-xs font-semibold hover:bg-emerald-700 transition-colors disabled:opacity-70"
+                                                    className="flex-1 bg-green-600 text-white py-2 rounded text-xs font-semibold hover:bg-green-700 transition-colors disabled:opacity-70"
                                                     >Approve
                                                 </button>
                                                 <button

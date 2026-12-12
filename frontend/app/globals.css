@@ -1,21 +1,22 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+@theme {
+  --color-gray-900: #2B2D31;
+  --color-silver: #D9DADC;
+  --color-yellow-500: #FFC93C;
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
+:root {
+  --background: #ffffff;
+  --foreground: #2B2D31;
+}
+
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #2B2D31;
+    --foreground: #D9DADC;
   }
 }
 
@@ -23,4 +24,61 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Custom utilities */
+.text-yellow-500 {
+  color: #FFC93C;
+}
+.bg-yellow-500 {
+  background-color: #FFC93C;
+}
+.border-yellow-500 {
+  border-color: #FFC93C;
+}
+.text-gray-900 {
+  color: #2B2D31;
+}
+.bg-gray-900 {
+  background-color: #2B2D31;
+}
+.border-gray-900 {
+  border-color: #2B2D31;
+}
+.text-silver {
+  color: #D9DADC;
+}
+.bg-silver {
+  background-color: #D9DADC;
+}
+.border-silver {
+  border-color: #D9DADC;
+}
+
+/* Focus styles */
+.focus\:ring-yellow-500:focus {
+  ring-color: #FFC93C;
+}
+
+/* Smooth transitions */
+.transition-all {
+  transition-property: all;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
 }
